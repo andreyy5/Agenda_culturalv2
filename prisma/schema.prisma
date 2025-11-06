@@ -1,12 +1,44 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  email     String    @unique
+  senha     String
+  eventos   Evento[]  // Um usuário pode criar vários eventos
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Cidade {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  estado    String
+  eventos   Evento[]  // Uma cidade pode ter vários eventos
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Evento {
+  id          Int       @id @default(autoincrement())
+  titulo      String
+  descricao   String?
+  data        DateTime
+  horario     String?
+  local       String?
+  categoria   String?
+  usuarioId   Int
+  cidadeId    Int
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id])
+  cidade      Cidade    @relation(fields: [cidadeId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 }
