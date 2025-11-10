@@ -11,15 +11,6 @@ API desenvolvida para gerenciamento de usuários, cidades e eventos culturais.
 - JWT (autenticação)
 - CORS
 
-## 📁 Estrutura do Projeto
-
-src/
-├─ controllers/
-├─ routes/
-├─ prisma/
-└─ server.js
-
-
 ---
 
 ## ▶️ Como Executar o Projeto
@@ -50,6 +41,7 @@ http://localhost:3000
 
 Coleção do Postman disponível para facilitar os testes.
 https://documenter.getpostman.com/view/49870231/2sB3WsR18b
+
 
 
 
